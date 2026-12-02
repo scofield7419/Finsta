@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.DS_Store
+.idea/
+.vscode/
+/outputs/
+/data/
+/checkpoints/
+/wandb/
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.log
+/server/

@@ -1,0 +1,22 @@
+# Finsta-Video-LLaVA (LVLM: LanguageBind video tower = V, Vicuna-7B = T and C), LoRA on the LLM.
+_base_: _short_videos.yaml
+output_dir: outputs/finsta-video-llava-short
+data:
+  batch_size: 2
+  num_host_frames: 8
+system:
+  trs_lambdas: [0.30, 0.35, 0.35]   # VL co-comprehension preset
+host:
+  name: video_llava
+  kwargs:
+    model_name: LanguageBind/Video-LLaVA-7B-hf
+    dtype: bfloat16
+    num_frames: 8
+    gradient_checkpointing: true
+  lora:
+    r: 16
+    alpha: 32
+    dropout: 0.05
+train:
+  host_lr: 2.0e-4
+  label_init: none                  # avoids encoding the label vocabulary with the 7B LLM

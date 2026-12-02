@@ -1,0 +1,10 @@
+# Long-form post-training (L-Vid): 30K pairs from LF-VILA-8M (avg. 100 s videos, 308-token paragraphs).
+_base_: clip4clip_short.yaml
+output_dir: outputs/finsta-clip4clip-long
+data:
+  sg_root: data/sg/long
+  vocab: data/sg/long/vocab.json
+  num_host_frames: 32
+host:
+  kwargs:
+    num_frames: 32

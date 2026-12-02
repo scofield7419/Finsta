@@ -1,0 +1,8 @@
+# Finsta-X-CLIP (T + V + C: the prompt generator is the cross-modal encoder).
+_base_: _short_videos.yaml
+output_dir: outputs/finsta-xclip-short
+host:
+  name: xclip
+  kwargs:
+    model_name: microsoft/xclip-base-patch32
+  trainable: full

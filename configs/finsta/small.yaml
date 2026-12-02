@@ -1,0 +1,7 @@
+# Lightweight Finsta for quick experiments / single-GPU or laptop runs.
+_base_: paper.yaml
+finsta:
+  d_model: 256
+  tsg_layers: 4
+  dsg_layers: 4
+  hsg_layers: 2

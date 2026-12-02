@@ -1,0 +1,17 @@
+torch>=2.1
+torchvision>=0.16
+transformers>=4.45,<6
+accelerate>=0.30
+safetensors
+huggingface_hub
+sentencepiece
+numpy
+pillow
+opencv-python-headless
+pyyaml
+tqdm
+spacy>=3.5
+lemminflect
+einops
+peft>=0.10
+pytest

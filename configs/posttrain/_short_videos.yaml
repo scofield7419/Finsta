@@ -1,0 +1,40 @@
+# Post-training on normal (short) videos: 25K WebVid-2.5M + 25K HD-VILA-100M pairs (Sec. VI-A(4)).
+_base_: ../finsta/paper.yaml
+seed: 42
+data:
+  sg_root: data/sg/short            # output of tools/build_scene_graphs.py
+  vocab: data/sg/short/vocab.json   # output of tools/build_vocab.py
+  batch_size: 20                    # per device; paper: 300 in total on 16 A100s
+  num_workers: 8
+  num_host_frames: 8
+  max_dsg_frames: 50                # 10-50 keyframes per video
+  use_temporal_coref: true
+  use_cross_coref: true
+  node_drop_rate: 0.0
+system:
+  inject: true                      # H^{l0} <- X + R^{l1}
+  trs_lambdas: [0.35, 0.30, 0.35]   # (lambda^T, lambda^D, lambda^C), text-to-video preset
+  trs_normalize: true
+  detach_teacher: tsg_dsg
+train:
+  stage1_epochs: 2                  # Finsta warm-up alone (OSC + PTC)
+  stage2_epochs: 3                  # joint post-training with the host (KD)
+  finsta_lr: 5.0e-3                 # warmed up for 1 epoch, then decayed
+  host_lr: 1.0e-5
+  weight_decay: 5.0e-3
+  betas: [0.9, 0.98]
+  warmup_epochs: 1
+  stage2_warmup_ratio: 0.1
+  lr_decay: cosine
+  grad_clip: 1.0
+  mixed_precision: bf16
+  label_init: host
+  tau: [0.8, 0.3]                   # annealing of tau^o / tau^p
+  loss_weights:                     # Eq. 42, [start, end] = linear schedule
+    osc: [0.5, 0.15]
+    ptc: [0.5, 0.15]
+    trs: [0.2, 0.5]
+    vla: 0.3
+    mlm: 0.3
+    lm: 0.3
+  log_every: 20

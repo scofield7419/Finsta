@@ -1,0 +1,29 @@
+# Finsta as reported in the paper (Sec. VI-A(2)): 12-layer GTrm (TSG), 12-layer R-GTrm + STGD-GTrm
+# (DSG), 6-layer R-GTrm + STGD-GTrm (HSG), 8 heads, all dimensions 768.
+finsta:
+  d_model: 768
+  heads: 8
+  ffn_ratio: 4.0
+  dropout: 0.1
+  tsg_layers: 12
+  dsg_layers: 12
+  hsg_layers: 6
+  tsg_encoder: gtrm
+  dsg_encoder: rgtrm
+  hsg_encoder: rgtrm
+  use_stgd: true
+  recurrent_query: true
+  tau_osc: 0.8          # initial annealing factors tau^o / tau^p
+  tau_ptc: 0.8
+  rho_osc: 0.7          # alignment confidence thresholds rho^o / rho^p
+  rho_ptc: 0.6
+  fallback_argmax: true
+align:
+  osc_order: 3          # n-order neighbourhood for OSC
+  ptc_order: 4          # n-order neighbourhood for PTC
+  ptc_intervals: [1, 2, 4]
+  ptc_dynamic_only: true
+  max_osc_anchors: 32
+  max_ptc_anchors: 32
+  max_osc_candidates: 400
+  max_ptc_candidates: 400

@@ -1,0 +1,11 @@
+# Finsta-CLIP4Clip (T + V, no cross-modal encoder -> HSG term dropped).
+_base_: _short_videos.yaml
+output_dir: outputs/finsta-clip4clip-short
+data:
+  num_host_frames: 12
+host:
+  name: clip4clip
+  kwargs:
+    model_name: openai/clip-vit-base-patch32     # or Searchium-ai/clip4clip-webvid150k / a converted checkpoint
+    num_frames: 12
+  trainable: full

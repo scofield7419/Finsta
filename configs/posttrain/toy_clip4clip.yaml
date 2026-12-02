@@ -1,0 +1,26 @@
+# Laptop smoke test on synthetic data: python tools/make_toy_data.py --out data/toy && python tools/posttrain.py --config configs/posttrain/toy_clip4clip.yaml
+_base_: ../finsta/small.yaml
+output_dir: outputs/toy-clip4clip
+seed: 0
+data:
+  sg_root: data/toy
+  vocab: data/toy/vocab.json
+  batch_size: 16
+  num_workers: 0
+  num_host_frames: 4
+host:
+  name: clip4clip
+  kwargs:
+    model_name: openai/clip-vit-base-patch32
+    num_frames: 4
+  trainable: full
+system:
+  trs_lambdas: [0.35, 0.30, 0.35]
+train:
+  stage1_epochs: 1
+  stage2_epochs: 2
+  finsta_lr: 1.0e-3
+  host_lr: 1.0e-5
+  mixed_precision: "no"
+  tau: [0.8, 0.3]
+  log_every: 5

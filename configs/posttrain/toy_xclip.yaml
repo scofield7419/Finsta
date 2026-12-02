@@ -1,0 +1,9 @@
+_base_: toy_clip4clip.yaml
+output_dir: outputs/toy-xclip
+data:
+  num_host_frames: 8
+host:
+  name: xclip
+  kwargs:
+    model_name: microsoft/xclip-base-patch32
+    num_frames: 8                    # X-CLIP B/32 uses 8 frames
